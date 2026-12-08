@@ -1,0 +1,107 @@
+/* =========================================================
+   MODO CINEMATOGRÁFICO (html.cine): desktop, JS, sem movimento reduzido.
+   Rolagem nativa; o palco é sticky (sem pin-spacer, sem scroll hijacking).
+   ========================================================= */
+html.cine .jornada { position: relative; height: 620vh; }
+html.cine .palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
+html.cine .camadas { position: absolute; inset: 0; }
+
+/* Quadro 16:9 em "cover": todas as camadas compartilham o mesmo sistema de coordenadas da imagem */
+html.cine .cam {
+  inset: auto;
+  left: calc(50% - max(50vw, 88.889vh));
+  top: calc(50% - max(50vh, 28.125vw));
+  width: max(100vw, 177.778vh);
+  height: max(100vh, 56.25vw);
+  will-change: transform, opacity;
+}
+html.cine .cam img { width: 100%; height: 100%; object-fit: cover; }
+html.cine .cam-fundo::after { transition: none; }
+html.cine .cam-fundo, html.cine .cam-rolos, html.cine .cam-papel { transform-origin: 77% 63%; }
+
+/* Rolos: brilho especular que corre pelos cilindros, recortado pela máscara alfa dos rolos */
+.cam-rolos .brilho {
+  position: absolute; inset: 0;
+  -webkit-mask-image: var(--mascara-rolos); mask-image: var(--mascara-rolos);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  background: repeating-linear-gradient(180deg,
+    rgba(255, 255, 255, 0) 0px, rgba(255, 255, 255, 0) 38px,
+    rgba(196, 228, 255, .42) 46px, rgba(255, 255, 255, .85) 49px, rgba(196, 228, 255, .42) 52px,
+    rgba(255, 255, 255, 0) 60px, rgba(255, 255, 255, 0) 120px);
+  background-size: 100% 240px;
+  mix-blend-mode: screen; opacity: 0;
+}
+html.cine .cam-papel img { filter: url(#deforma-papel); }
+
+.cam-luz {
+  background: radial-gradient(38% 46% at var(--luz-x, 80%) var(--luz-y, 40%), rgba(96, 185, 232, .22), rgba(96, 185, 232, 0) 70%);
+  mix-blend-mode: screen; opacity: 0;
+}
+.cam-vinheta { background: radial-gradient(120% 90% at 60% 55%, rgba(5, 8, 12, 0) 45%, rgba(5, 8, 12, .7) 100%); opacity: .6; }
+.cam-macro, .cam-mesa, .cam-os, .cam-escurece, .cam-ui, .cam-folha-wipe, .cam-fio { opacity: 0; }
+.cam-macro { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+.cam-escurece { background: radial-gradient(90% 90% at 68% 50%, rgba(5, 8, 12, .55), rgba(5, 8, 12, .88)); }
+
+/* Rótulo da OS — camada separada da arte (não impressa no folheto) */
+.cam-os { display: block; }
+.cam-os .os-num, .cam-os .os-det {
+  position: absolute; left: 58.5%; font-family: var(--f-mono); color: var(--text); white-space: nowrap;
+}
+.cam-os .os-num { top: 40.2%; font-size: clamp(18px, 1.7vw, 30px); font-weight: 500; letter-spacing: .04em; }
+.cam-os .os-num::before {
+  content: ''; display: inline-block; width: .55em; height: .55em; margin-right: .5em; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 4px rgba(96, 185, 232, .2); vertical-align: .08em;
+}
+.cam-os .os-det { top: 44.6%; font-size: clamp(12px, .95vw, 16px); color: var(--muted); }
+
+/* Interface real em moldura de aço */
+html.cine .cam-ui { inset: 0; left: 0; top: 0; width: 100%; height: 100%; perspective: 1600px; }
+.moldura {
+  position: absolute; right: var(--margem); top: 50%;
+  width: min(61vw, calc((100vh - 180px) * 1.6 + 20px));
+  transform-origin: 50% 50%;
+  translate: 0 -50%;
+  background: linear-gradient(180deg, #1b2a36, #101a23);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 0 10px 10px;
+  box-shadow: 0 40px 120px rgba(5, 8, 12, .75), inset 0 1px 0 rgba(255, 255, 255, .06);
+  transform-style: preserve-3d;
+}
+.moldura-topo { display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 4px; }
+.etiqueta { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.etiqueta-os { color: var(--accent); }
+.janela { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; border-radius: 6px; background: #f1f5f9; }
+.tela { position: absolute; left: 0; top: 0; width: 1440px; transform-origin: 0 0; }
+.tela-img { width: 1440px; height: auto; }
+.tela-final { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.realces { position: absolute; inset: 0; }
+.realce {
+  position: absolute; border-radius: 9px; opacity: 0;
+  box-shadow: 0 0 0 3px var(--accent), 0 0 0 9px rgba(96, 185, 232, .22), 0 0 40px rgba(96, 185, 232, .35);
+}
+
+/* Varredura da folha (retorno ao cenário) e fio final */
+.cam-folha-wipe {
+  background: #f1efe9 var(--img-wipe, none) center / cover no-repeat;
+  clip-path: polygon(100% 0%, 130% 0%, 130% 100%, 100% 100%);
+}
+html.cine .cam-fio { inset: 0; left: 0; top: 0; width: 100%; height: 100%; display: grid; place-items: center; }
+.cam-fio::before { content: ''; width: 100%; height: 2px; background: var(--text); box-shadow: 0 0 24px rgba(96, 185, 232, .7); }
+
+/* Texto real posicionado no palco */
+html.cine .hero { position: absolute; inset: 0; min-height: 0; z-index: 8; }
+html.cine .capitulo {
+  position: absolute; z-index: 9; margin: 0; padding: 0;
+  left: calc(var(--margem) * .95); top: 50%; translate: 0 -50%;
+  width: min(25vw, 400px); max-width: none;
+  opacity: 0; visibility: hidden;
+}
+html.cine .capitulo .cap-figura { display: none; }
+html.cine .passos { display: grid; margin-top: 36px; }
+html.cine .passos li {
+  grid-area: 1 / 1; opacity: 0; font-size: clamp(18px, 1.5vw, 26px); line-height: 1.3; font-weight: 500;
+  padding-top: 16px; border-top: 1px solid var(--steel); align-items: flex-start; flex-direction: column; gap: 8px;
+}
+html.cine .batidas { position: absolute; inset: 0; pointer-events: none; }
+html.cine .batida { position: absolute; left: 0; width: 1px; height: 1px; }
+html.cine .capitulo h2 { font-size: clamp(34px, 3.7vw, 64px); }
