@@ -1,0 +1,82 @@
+[
+  {
+    "saida": "hero/h01-2560.webp",
+    "dimensoes": "2560x1440",
+    "kb": 121
+  },
+  {
+    "saida": "hero/h01-1920.webp",
+    "dimensoes": "1920x1080",
+    "kb": 84.6
+  },
+  {
+    "saida": "hero/h01-1280.webp",
+    "dimensoes": "1280x720",
+    "kb": 49.9
+  },
+  {
+    "saida": "hero/h01-1920.jpg",
+    "dimensoes": "1920x1080",
+    "kb": 165.7
+  },
+  {
+    "saida": "../../assets-src/H01-hero-clean-3840.jpg",
+    "dimensoes": "3840x2160",
+    "kb": 769.7
+  },
+  {
+    "saida": "hero/h02-1080.webp",
+    "dimensoes": "1080x1920",
+    "kb": 105.8
+  },
+  {
+    "saida": "hero/h02-720.webp",
+    "dimensoes": "720x1280",
+    "kb": 58.3
+  },
+  {
+    "saida": "scenes/m01-1920.webp",
+    "dimensoes": "1920x1080",
+    "kb": 82.4
+  },
+  {
+    "saida": "scenes/m01-1280.webp",
+    "dimensoes": "1280x720",
+    "kb": 40.6
+  },
+  {
+    "saida": "scenes/m02-1920.webp",
+    "dimensoes": "1920x1080",
+    "kb": 93.2
+  },
+  {
+    "saida": "scenes/m02-1280.webp",
+    "dimensoes": "1280x720",
+    "kb": 49.9
+  },
+  {
+    "saida": "ui/u01-atendimento-preenchido.webp",
+    "dimensoes": "2880x2830",
+    "kb": 303.3
+  },
+  {
+    "saida": "ui/u01-os-gerada.webp",
+    "dimensoes": "2880x1800",
+    "kb": 210.7
+  },
+  {
+    "saida": "ui/u01-atendimento-preenchido-1440.webp",
+    "dimensoes": "1440x1415",
+    "kb": 110.5
+  },
+  {
+    "saida": "layers/paper-2560.webp",
+    "dimensoes": "2560x1440",
+    "kb": 64.1
+  },
+  {
+    "saida": "layers/rollers-2560.webp",
+    "dimensoes": "2560x1440",
+    "kb": 44.1
+  }
+]
