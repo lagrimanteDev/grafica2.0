@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EPA — Sua gráfica. Sob controle.</title>
+  <meta name="description" content="Sistema de controle de produção da Gráfica EPA: do pedido à retirada." />
+  <meta name="theme-color" content="#0C1219" />
+  <meta name="robots" content="noindex" />
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="./media/hero/h01-1280.webp 1280w, ./media/hero/h01-1920.webp 1920w, ./media/hero/h01-2560.webp 2560w"
+        imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="./media/hero/h02-720.webp 720w, ./media/hero/h02-1080.webp 1080w"
+        imagesizes="100vw" media="(max-width: 767.98px)" fetchpriority="high" />
+  <script>
+    // Decide o modo antes da primeira pintura (sem bloquear conteúdo): cinematográfico só com JS,
+    // desktop e sem preferência por movimento reduzido. Preferência manual persiste na sessão.
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var manual = sessionStorage.getItem('epa-reduzir-movimento') === '1';
+      var reduz = manual || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduz) d.classList.add('reduced');
+      if (!reduz && matchMedia('(min-width: 1024px) and (min-height: 600px)').matches) d.classList.add('cine');
+    })();
+  </script>
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo-recursos">Pular para a lista de recursos</a>
+
+  <header class="topo" role="banner">
+    <a class="marca" href="#inicio" aria-label="EPA, voltar ao início"><span aria-hidden="true">EPA<span class="ponto">.</span></span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#atendimento">O sistema</a>
+      <a href="#recursos">Funcionalidades</a>
+      <a href="#diferenciais">Diferenciais</a>
+    </nav>
+  </header>
+
+  <nav class="trilha" aria-label="Capítulos">
+    <ol>
+      <li><a href="#inicio"><span>01 · Início</span></a></li>
+      <li><a href="#atendimento"><span>02 · Atendimento</span></a></li>
+      <li><a href="#producao"><span>03 · Produção</span></a></li>
+      <li><a href="#lancamento"><span>04 · Lançamento rápido</span></a></li>
+      <li><a href="#historico"><span>05 · Histórico</span></a></li>
+      <li><a href="#gestao"><span>06 · Painel de gestão</span></a></li>
+      <li><a href="#equipe"><span>07 · Equipe</span></a></li>
+      <li><a href="#configuracoes"><span>08 · Configurações</span></a></li>
+      <li><a href="#diferenciais"><span>09 · Diferenciais</span></a></li>
+      <li><a href="#recursos"><span>Todos os recursos</span></a></li>
+      <li><a href="#demonstracao"><span>10 · Demonstração</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="conteudo">
+    <div id="jornada" class="jornada">
+      <div class="palco">
+        <!-- Camadas visuais (decorativas): o conteúdo equivalente está em texto nas seções abaixo -->
+        <div class="camadas" aria-hidden="true">
+          <div class="cam cam-fundo">
+            <picture>
+              <source media="(max-width: 767.98px)" type="image/webp" srcset="./media/hero/h02-720.webp 720w, ./media/hero/h02-1080.webp 1080w" sizes="100vw" />
+              <source type="image/webp" srcset="./media/hero/h01-1280.webp 1280w, ./media/hero/h01-1920.webp 1920w, ./media/hero/h01-2560.webp 2560w" sizes="100vw" />
+              <img src="./media/hero/h01-1920.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />
+            </picture>
+          </div>
+          <div class="cam cam-luz"></div>
+          <div class="cam cam-vinheta"></div>
+          <div class="cam cam-mesa"><img data-src="./media/scenes/m02-1920.webp" alt="" width="1920" height="1080" /></div>
+          <div class="cam cam-macro"><img data-src="./media/scenes/m01-1920.webp" alt="" width="1920" height="1080" /></div>
+          <div class="cam cam-os"><span class="os-num">OS-2026-0006</span><span class="os-det">Panfletos Promocionais · 5 milheiros · Refile</span></div>
+          <div class="cam cam-escurece"></div>
+
+          <div class="cam cam-ui">
+            <div class="moldura">
+              <div class="moldura-topo"><span class="etiqueta">Tela real do sistema · dados fictícios</span><span class="etiqueta etiqueta-os">OS-2026-0006</span></div>
+              <div class="janela">
+                <div class="tela">
+                  <img class="tela-img" data-src="./media/ui/u01-atendimento-preenchido.webp" alt="" width="1440" height="1415" />
+                  <div class="realces"></div>
+                </div>
+                <img class="tela-final" data-src="./media/ui/u01-os-gerada.webp" alt="" width="1440" height="900" />
+              </div>
+            </div>
+          </div>
+          <div class="cam cam-folha-wipe"></div>
+          <div class="cam cam-fio"></div>
+        </div>
+
+        <!-- Conteúdo real -->
+        <section id="inicio" class="hero" aria-labelledby="titulo-hero">
+          <div class="hero-texto">
+            <h1 id="titulo-hero"><span class="l1">Sua gráfica.</span> <span class="l2">Sob controle.</span></h1>
+            <p class="sub">Do pedido à retirada.</p>
+            <a class="cta" href="#atendimento">Conheça o sistema <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <a class="role" href="#atendimento"><span>Role para explorar</span><svg aria-hidden="true" viewBox="0 0 24 12" width="30" height="15"><path d="M2 2l10 8 10-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </section>
+
+        <section id="atendimento" class="capitulo" aria-labelledby="titulo-atendimento">
+          <p class="cap-num">02 · Atendimento</p>
+          <h2 id="titulo-atendimento">Tudo começa com um pedido.</h2>
+          <p class="cap-apoio">Organize pedidos, prazos e artes em um só lugar.</p>
+          <ol class="passos">
+            <li data-passo="1"><span class="p-num">01</span> Cliente e contato no mesmo cadastro.</li>
+            <li data-passo="2"><span class="p-num">02</span> Serviço, quantidade, material e acabamento.</li>
+            <li data-passo="3"><span class="p-num">03</span> Arte final anexada ao pedido.</li>
+            <li data-passo="4"><span class="p-num">04</span> Prazo, valor e prioridade definidos.</li>
+            <li data-passo="5"><span class="p-num">05</span> Número da OS gerado automaticamente.</li>
+          </ol>
+          <figure class="cap-figura">
+            <img loading="lazy" src="./media/ui/u01-atendimento-preenchido-1440.webp" width="1440" height="1415"
+                 alt="Tela de Atendimento do sistema EPA com um pedido fictício preenchido: cliente Padaria Exemplo, serviço Panfletos Promocionais, 5 milheiros, 14,8 por 21 centímetros, papel couché brilho 150 g, acabamento refile, arte final anexada, entrega em 11/12/2026 às 17h, valor de 890 reais e prioridade alta." />
+            <figcaption>Tela real do sistema, capturada em ambiente de demonstração com dados fictícios.</figcaption>
+          </figure>
+        </section>
+      </div>
+      <!-- Marcadores de rolagem (modo cinematográfico): âncoras caem no ponto certo da narrativa -->
+      <div class="batidas" aria-hidden="true"><span class="batida" data-batida="inicio" data-p="0"></span><span class="batida" data-batida="atendimento" data-p="0.6"></span><span class="batida" data-batida="fim" data-p="1"></span></div>
+    </div>
+
+    <!-- Capítulo 03: cena própria, com linha do tempo independente da primeira jornada -->
+    <div id="jornada-producao" class="jornada jornada-k">
+      <div class="palco">
+        <div class="camadas" aria-hidden="true">
+          <div class="cam k-base"></div>
+          <div class="cam k-mesa"><img data-src="./media/scenes/m02-1920.webp" alt="" width="1920" height="1080" /></div>
+          <div class="cam cam-escurece k-escurece"></div>
+          <div class="cam cam-ui k-ui">
+            <div class="moldura k-moldura">
+              <div class="moldura-topo"><span class="etiqueta">Tela real do sistema · dados fictícios</span><span class="etiqueta etiqueta-os">OS-2026-0006</span></div>
+              <div class="janela k-janela">
+                <div class="tela k-tela">
+                  <img class="k-quadro" data-src="./media/ui/u02-etapa-1.webp" alt="" width="1920" height="1200" />
+                  <img class="k-quadro" data-src="./media/ui/u02-etapa-2.webp" alt="" width="1920" height="1200" />
+                  <img class="k-quadro" data-src="./media/ui/u02-etapa-3.webp" alt="" width="1920" height="1200" />
+                  <img class="k-quadro" data-src="./media/ui/u02-etapa-4.webp" alt="" width="1920" height="1200" />
+                  <img class="k-quadro" data-src="./media/ui/u02-etapa-5.webp" alt="" width="1920" height="1200" />
+                  <img class="k-busca" data-src="./media/ui/u02-busca.webp" alt="" width="1920" height="1200" />
+                  <div class="realce k-realce"></div>
+                  <img class="k-cartao" data-src="./media/ui/u02-cartao.webp" alt="" width="398" height="308" />
+                </div>
+              </div>
+              <img class="k-impressa" data-src="./media/ui/u02-os-impressa.webp" alt="" width="1100" height="1200" />
+            </div>
+          </div>
+          <div class="cam cam-fio k-fio"></div>
+        </div>
+
+        <section id="producao" class="capitulo k-capitulo" aria-labelledby="titulo-producao">
+          <p class="cap-num">03 · Produção</p>
+          <h2 id="titulo-producao">Precisão em cada etapa.</h2>
+          <p class="cap-apoio">Acompanhe o pedido até ficar pronto para retirada.</p>
+          <ol class="passos k-passos">
+            <li><span class="p-num">01</span> O pedido entra no quadro em Aguardando Pré-Impressão.</li>
+            <li><span class="p-num">02</span> Busque por OS, cliente ou serviço.</li>
+            <li><span class="p-num">03</span> A equipe arrasta o cartão para Em Impressão / Produção.</li>
+            <li><span class="p-num">04</span> Depois, Acabamento &amp; Corte.</li>
+            <li><span class="p-num">05</span> Controle de Qualidade.</li>
+            <li><span class="p-num">06</span> Pronto para Retirada.</li>
+            <li><span class="p-num">07</span> A OS pode ser impressa com os dados do pedido.</li>
+          </ol>
+          <figure class="cap-figura">
+            <img loading="lazy" src="./media/ui/u02-etapa-1.webp" width="1920" height="1200"
+                 alt="Quadro de Produção do sistema EPA com cinco colunas: Aguardando Pré-Impressão, Em Impressão / Produção, Acabamento e Corte, Controle de Qualidade e Pronto para Retirada, com pedidos fictícios." />
+            <figcaption>Tela real do sistema, capturada em ambiente de demonstração com dados fictícios.</figcaption>
+          </figure>
+        </section>
+      </div>
+      <div class="batidas" aria-hidden="true"><span class="batida" data-batida="producao" data-p="0.2"></span></div>
+    </div>
+
+    <div class="jornada jornada-k jornada-s" style="--passos: 3" data-rotulo="04 · Lançamento rápido" data-fundo="./media/scenes/m01-1920.webp">
+      <div class="palco">
+        <section id="lancamento" class="capitulo k-capitulo" aria-labelledby="titulo-lancamento">
+          <p class="cap-num">04 · Lançamento rápido</p>
+          <h2 id="titulo-lancamento">Menos cliques. Mais produção.</h2>
+          <p class="cap-apoio">Registre quantidades direto no chão de fábrica.</p>
+          <ol class="passos s-passos">
+            <li><span class="p-num">01</span> Turno, operador e material em botões grandes.</li>
+            <li><span class="p-num">02</span> Digite a quantidade ou use +10, +50, +100 e +500.</li>
+            <li><span class="p-num">03</span> Enter registra, e a confirmação aparece na tela.</li>
+          </ol>
+          <div class="s-figuras">
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u03-a.webp" width="1440" height="900" alt="Tela Lançamento rápido do sistema EPA, com dados fictícios. Turno, operador e material em botões grandes." />
+            </figure>
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u03-b.webp" width="1440" height="900" alt="Tela Lançamento rápido do sistema EPA, com dados fictícios. Digite a quantidade ou use +10, +50, +100 e +500." />
+            </figure>
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u03-c.webp" width="1440" height="900" alt="Tela Lançamento rápido do sistema EPA, com dados fictícios. Enter registra, e a confirmação aparece na tela." />
+            </figure>
+          </div>
+        </section>
+      </div>
+      <div class="batidas" aria-hidden="true"><span class="batida"></span></div>
+    </div>
+
+    <div class="jornada jornada-k jornada-s" style="--passos: 3" data-rotulo="05 · Histórico" data-fundo="./media/scenes/m02-1920.webp">
+      <div class="palco">
+        <section id="historico" class="capitulo k-capitulo" aria-labelledby="titulo-historico">
+          <p class="cap-num">05 · Histórico</p>
+          <h2 id="titulo-historico">Cada registro conta.</h2>
+          <p class="cap-apoio">Consulte a produção e exporte seus dados.</p>
+          <ol class="passos s-passos">
+            <li><span class="p-num">01</span> Data, turno, operador, material e volume de cada lançamento.</li>
+            <li><span class="p-num">02</span> Consulta por período, com exportação para Excel e impressão ou PDF pelo navegador.</li>
+            <li><span class="p-num">03</span> Um lançamento já registrado pode ser corrigido.</li>
+          </ol>
+          <div class="s-figuras">
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u04-a.webp" width="1440" height="900" alt="Tela Histórico do sistema EPA, com dados fictícios. Data, turno, operador, material e volume de cada lançamento." />
+            </figure>
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u04-b.webp" width="1440" height="900" alt="Tela Histórico do sistema EPA, com dados fictícios. Consulta por período, com exportação para Excel e impressão ou PDF pelo navegador." />
+            </figure>
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u04-c.webp" width="1440" height="900" alt="Tela Histórico do sistema EPA, com dados fictícios. Um lançamento já registrado pode ser corrigido." />
+            </figure>
+          </div>
+        </section>
+      </div>
+      <div class="batidas" aria-hidden="true"><span class="batida"></span></div>
+    </div>
+
+    <div class="jornada jornada-k jornada-s" style="--passos: 2" data-rotulo="06 · Painel de gestão" data-fundo="./media/hero/h01-1920.webp">
+      <div class="palco">
+        <section id="gestao" class="capitulo k-capitulo" aria-labelledby="titulo-gestao">
+          <p class="cap-num">06 · Painel de gestão</p>
+          <h2 id="titulo-gestao">Produção em decisões.</h2>
+          <p class="cap-apoio">Veja indicadores operacionais e comerciais.</p>
+          <ol class="passos s-passos">
+            <li><span class="p-num">01</span> Pedidos, faturamento, ticket médio e cumprimento de prazos.</li>
+            <li><span class="p-num">02</span> Gráficos por dia, material, turno e operador.</li>
+          </ol>
+          <div class="s-figuras">
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u05-a.webp" width="1440" height="900" alt="Tela Painel de gestão do sistema EPA, com dados fictícios. Pedidos, faturamento, ticket médio e cumprimento de prazos." />
+            </figure>
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u05-b.webp" width="1440" height="1784" alt="Tela Painel de gestão do sistema EPA, com dados fictícios. Gráficos por dia, material, turno e operador." />
+            </figure>
+          </div>
+        </section>
+      </div>
+      <div class="batidas" aria-hidden="true"><span class="batida"></span></div>
+    </div>
+
+    <div class="jornada jornada-k jornada-s" style="--passos: 1" data-rotulo="07 · Equipe" data-fundo="./media/scenes/m02-1920.webp">
+      <div class="palco">
+        <section id="equipe" class="capitulo k-capitulo" aria-labelledby="titulo-equipe">
+          <p class="cap-num">07 · Equipe</p>
+          <h2 id="titulo-equipe">Pessoas e turnos.</h2>
+          <p class="cap-apoio">Organize quem faz a produção acontecer.</p>
+          <ol class="passos s-passos">
+            <li><span class="p-num">01</span> Operadores, funções e turno padrão em um só quadro.</li>
+          </ol>
+          <div class="s-figuras">
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u06-a.webp" width="1440" height="900" alt="Tela Equipe do sistema EPA, com dados fictícios. Operadores, funções e turno padrão em um só quadro." />
+            </figure>
+          </div>
+        </section>
+      </div>
+      <div class="batidas" aria-hidden="true"><span class="batida"></span></div>
+    </div>
+
+    <div class="jornada jornada-k jornada-s" style="--passos: 4" data-rotulo="08 · Configurações" data-fundo="./media/hero/h01-1920.webp">
+      <div class="palco">
+        <section id="configuracoes" class="capitulo k-capitulo" aria-labelledby="titulo-configuracoes">
+          <p class="cap-num">08 · Configurações</p>
+          <h2 id="titulo-configuracoes">Sua operação, suas regras.</h2>
+          <p class="cap-apoio">Ajuste cadastros e acompanhe a rotina administrativa.</p>
+          <ol class="passos s-passos">
+            <li><span class="p-num">01</span> Serviços, acabamentos e materiais.</li>
+            <li><span class="p-num">02</span> Usuários e perfis de uso.</li>
+            <li><span class="p-num">03</span> Log de auditoria com filtro por data.</li>
+            <li><span class="p-num">04</span> Backup diário automático, exportação em JSON e restauração.</li>
+          </ol>
+          <div class="s-figuras">
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u07-a.webp" width="1440" height="900" alt="Tela Configurações do sistema EPA, com dados fictícios. Serviços, acabamentos e materiais." />
+            </figure>
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u07-b.webp" width="1440" height="900" alt="Tela Configurações do sistema EPA, com dados fictícios. Usuários e perfis de uso." />
+            </figure>
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u07-c.webp" width="1440" height="900" alt="Tela Configurações do sistema EPA, com dados fictícios. Log de auditoria com filtro por data." />
+            </figure>
+            <figure class="cap-figura">
+              <img loading="lazy" src="./media/ui/u07-d.webp" width="1440" height="900" alt="Tela Configurações do sistema EPA, com dados fictícios. Backup diário automático, exportação em JSON e restauração." />
+            </figure>
+          </div>
+        </section>
+      </div>
+      <div class="batidas" aria-hidden="true"><span class="batida"></span></div>
+    </div>
+
+    <section id="diferenciais" class="fecho fecho-dif" aria-labelledby="titulo-diferenciais">
+      <div class="fecho-in">
+        <p class="cap-num">09 · Diferenciais</p>
+        <h2 id="titulo-diferenciais">Feito para a gráfica.</h2>
+        <p class="cap-apoio">Da agilidade no registro à visão de gestão.</p>
+        <ul class="diferenciais">
+          <li>Roda em um computador da gráfica e é acessado pelo navegador na rede local.</li>
+          <li>Banco SQLite local, sem servidor de banco de dados separado.</li>
+          <li>Inicialização no Windows pelo arquivo <code>iniciar_sistema.bat</code>.</li>
+          <li>Produção e comercial no mesmo sistema.</li>
+          <li>Perfis de uso para administrador, atendimento, vendedor e operador.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="recursos" class="recursos" aria-labelledby="titulo-recursos">
+      <div class="recursos-in" id="conteudo-recursos">
+        <p class="cap-num">Todos os recursos</p>
+        <h2 id="titulo-recursos">O sistema, módulo a módulo.</h2>
+        <p class="nota-prototipo">Protótipo em revisão: as telas do sistema são provisórias. A lista abaixo descreve o que foi verificado no sistema.</p>
+        <dl class="modulos">
+          <div><dt>Atendimento</dt><dd>Cliente, serviço, quantidade, material, acabamento, valor, prazo, prioridade e arte final. Número da OS gerado automaticamente.</dd></div>
+          <div><dt>Produção</dt><dd>Quadro Kanban em cinco etapas: Aguardando Pré-Impressão, Em Impressão / Produção, Acabamento &amp; Corte, Controle de Qualidade e Pronto para Retirada. Busca e impressão da OS.</dd></div>
+          <div><dt>Lançamento rápido</dt><dd>Botões grandes de material, incrementos de +10 a +500, Enter para registrar, bipe de confirmação e turno identificado pelo horário.</dd></div>
+          <div><dt>Histórico</dt><dd>Consulta por período, exportação para Excel, impressão ou PDF pelo navegador e correção de lançamentos.</dd></div>
+          <div><dt>Painel de gestão</dt><dd>Indicadores de produção, pedidos, faturamento, ticket médio e cumprimento de prazos.</dd></div>
+          <div><dt>Equipe</dt><dd>Operadores, funções e turnos.</dd></div>
+          <div><dt>Configurações</dt><dd>Materiais, serviços, acabamentos e usuários. Log de auditoria, backup diário automático, exportação em JSON e restauração com cópia preventiva.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section id="demonstracao" class="fecho fecho-fim" aria-label="Demonstração">
+      <div class="fecho-in">
+        <p class="cap-num">10 · Demonstração</p>
+        <h2 id="titulo-demonstracao">Sua gráfica. Sob controle.</h2>
+        <p class="cap-apoio">Conheça a EPA na prática.</p>
+        <a class="cta" href="#atendimento">Rever funcionalidades</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>EPA — Controle de produção gráfica</p>
+  </footer>
+  <button type="button" class="btn-movimento" aria-pressed="false">Reduzir movimento</button>
+</body>
+</html>

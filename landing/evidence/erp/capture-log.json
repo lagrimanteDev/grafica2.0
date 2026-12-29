@@ -1,0 +1,445 @@
+{
+  "base": "http://127.0.0.1:4310",
+  "inicio": "2026-12-08T23:33:53.504Z",
+  "capturas": [
+    {
+      "id": "U01-a-atendimento-vazio",
+      "arquivo": "evidence/erp/U01-a-atendimento-vazio.png",
+      "modulo": "Atendimento",
+      "acao": "Formulário de novo pedido com número de OS automático",
+      "viewport": "1440x900@2x",
+      "bytes": 388078,
+      "sha256_16": "2b2e8e7b7e2953be",
+      "quando": "2026-12-08T23:33:59.670Z"
+    },
+    {
+      "id": "U01-b-atendimento-preenchido",
+      "arquivo": "evidence/erp/U01-b-atendimento-preenchido.png",
+      "modulo": "Atendimento",
+      "acao": "Pedido fictício preenchido: cliente, serviço, material, acabamento, valor, prazo, prioridade, arte",
+      "viewport": "1440x900@2x",
+      "bytes": 324368,
+      "sha256_16": "4801c433c1298526",
+      "quando": "2026-12-08T23:33:59.868Z"
+    },
+    {
+      "id": "U01-b2-atendimento-form",
+      "arquivo": "evidence/erp/U01-b2-atendimento-form.png",
+      "modulo": "Atendimento",
+      "acao": "Formulário (recorte do elemento)",
+      "viewport": "1440x900@2x",
+      "bytes": 235045,
+      "sha256_16": "b583f6a44d341373",
+      "quando": "2026-12-08T23:34:00.000Z"
+    },
+    {
+      "id": "U01-f-atendimento-preenchido-full",
+      "arquivo": "evidence/erp/U01-f-atendimento-preenchido-full.png",
+      "modulo": "Atendimento",
+      "acao": "Página inteira com pedido fictício preenchido",
+      "viewport": "1440x900@2x",
+      "bytes": 531296,
+      "sha256_16": "d0ad1a72213b708c",
+      "quando": "2026-12-08T23:34:00.505Z"
+    },
+    {
+      "id": "U01-c-atendimento-os-gerada",
+      "arquivo": "evidence/erp/U01-c-atendimento-os-gerada.png",
+      "modulo": "Atendimento",
+      "acao": "Pedido salvo, OS gerada automaticamente (toast de confirmação)",
+      "viewport": "1440x900@2x",
+      "bytes": 380963,
+      "sha256_16": "6896f8a77a592a14",
+      "quando": "2026-12-08T23:34:01.682Z"
+    },
+    {
+      "id": "U02-a-kanban",
+      "arquivo": "evidence/erp/U02-a-kanban.png",
+      "modulo": "Produção",
+      "acao": "Kanban com as cinco etapas reais",
+      "viewport": "1440x900@2x",
+      "bytes": 247176,
+      "sha256_16": "d3ff70a99d549ad0",
+      "quando": "2026-12-08T23:34:04.599Z"
+    },
+    {
+      "id": "U02-b-kanban-busca",
+      "arquivo": "evidence/erp/U02-b-kanban-busca.png",
+      "modulo": "Produção",
+      "acao": "Busca pela OS-2026-0006",
+      "viewport": "1440x900@2x",
+      "bytes": 182224,
+      "sha256_16": "cba3e9831e05b7d5",
+      "quando": "2026-12-08T23:34:05.310Z"
+    },
+    {
+      "id": "U02-c2-kanban-etapa-2",
+      "arquivo": "evidence/erp/U02-c2-kanban-etapa-2.png",
+      "modulo": "Produção",
+      "acao": "OS-2026-0006 movida por arrastar para a etapa 2",
+      "viewport": "1440x900@2x",
+      "bytes": 245087,
+      "sha256_16": "38f106fb4b60b103",
+      "quando": "2026-12-08T23:34:09.792Z"
+    },
+    {
+      "id": "U02-c3-kanban-etapa-3",
+      "arquivo": "evidence/erp/U02-c3-kanban-etapa-3.png",
+      "modulo": "Produção",
+      "acao": "OS-2026-0006 movida por arrastar para a etapa 3",
+      "viewport": "1440x900@2x",
+      "bytes": 249328,
+      "sha256_16": "7499320948a3d350",
+      "quando": "2026-12-08T23:34:13.854Z"
+    },
+    {
+      "id": "U02-c4-kanban-etapa-4",
+      "arquivo": "evidence/erp/U02-c4-kanban-etapa-4.png",
+      "modulo": "Produção",
+      "acao": "OS-2026-0006 movida por arrastar para a etapa 4",
+      "viewport": "1440x900@2x",
+      "bytes": 249419,
+      "sha256_16": "a7824a5ee8ee2454",
+      "quando": "2026-12-08T23:34:17.919Z"
+    },
+    {
+      "id": "U02-c5-kanban-etapa-5",
+      "arquivo": "evidence/erp/U02-c5-kanban-etapa-5.png",
+      "modulo": "Produção",
+      "acao": "OS-2026-0006 movida por arrastar para a etapa 5",
+      "viewport": "1440x900@2x",
+      "bytes": 248343,
+      "sha256_16": "c64fc7acdcc42398",
+      "quando": "2026-12-08T23:34:21.985Z"
+    },
+    {
+      "id": "U02-d-kanban-detalhes",
+      "arquivo": "evidence/erp/U02-d-kanban-detalhes.png",
+      "modulo": "Produção",
+      "acao": "Detalhes da OS-2026-0006 com histórico e botão de impressão",
+      "viewport": "1440x900@2x",
+      "bytes": 451530,
+      "sha256_16": "420018d275724a7c",
+      "quando": "2026-12-08T23:34:23.271Z"
+    },
+    {
+      "id": "U02-d2-os-detalhes-recorte",
+      "arquivo": "evidence/erp/U02-d2-os-detalhes-recorte.png",
+      "modulo": "Produção",
+      "acao": "Painel de detalhes da OS-2026-0006 (recorte)",
+      "viewport": "1440x900@2x",
+      "bytes": 174308,
+      "sha256_16": "477a4a016e18f636",
+      "quando": "2026-12-08T23:34:23.474Z"
+    },
+    {
+      "id": "U02-e-os-impressao",
+      "arquivo": "evidence/erp/U02-e-os-impressao.png",
+      "modulo": "Produção",
+      "acao": "Janela de impressão da OS (window.print)",
+      "bytes": 134338,
+      "sha256_16": "a35a884925f8f892"
+    },
+    {
+      "id": "U03-a-lancamento",
+      "arquivo": "evidence/erp/U03-a-lancamento.png",
+      "modulo": "Lançamento rápido",
+      "acao": "Tela do operador com turno identificado pelo horário",
+      "viewport": "1440x900@2x",
+      "bytes": 393176,
+      "sha256_16": "4985b5d6e6c47cf2",
+      "quando": "2026-12-08T23:34:26.153Z"
+    },
+    {
+      "id": "U03-b-lancamento-quantidade",
+      "arquivo": "evidence/erp/U03-b-lancamento-quantidade.png",
+      "modulo": "Lançamento rápido",
+      "acao": "Material selecionado e quantidade montada com +100, +50, +10",
+      "viewport": "1440x900@2x",
+      "bytes": 395447,
+      "sha256_16": "96709a9561019ff3",
+      "quando": "2026-12-08T23:34:26.421Z"
+    },
+    {
+      "id": "U03-c-lancamento-confirmado",
+      "arquivo": "evidence/erp/U03-c-lancamento-confirmado.png",
+      "modulo": "Lançamento rápido",
+      "acao": "Registro por Enter com confirmação visual (toast)",
+      "viewport": "1440x900@2x",
+      "bytes": 434986,
+      "sha256_16": "b6968573e27e6da9",
+      "quando": "2026-12-08T23:34:26.905Z"
+    },
+    {
+      "id": "U03-d-lancamento-recentes",
+      "arquivo": "evidence/erp/U03-d-lancamento-recentes.png",
+      "modulo": "Lançamento rápido",
+      "acao": "Tela após o registro",
+      "viewport": "1440x900@2x",
+      "bytes": 569162,
+      "sha256_16": "8a968d3c2156666d",
+      "quando": "2026-12-08T23:34:30.517Z"
+    },
+    {
+      "id": "U04-a-historico",
+      "arquivo": "evidence/erp/U04-a-historico.png",
+      "modulo": "Histórico",
+      "acao": "Histórico de lançamentos (30 dias)",
+      "viewport": "1440x900@2x",
+      "bytes": 435571,
+      "sha256_16": "70a4eb3cb34835f7",
+      "quando": "2026-12-08T23:34:31.401Z"
+    },
+    {
+      "id": "U04-b-historico-7dias",
+      "arquivo": "evidence/erp/U04-b-historico-7dias.png",
+      "modulo": "Histórico",
+      "acao": "Filtro por período: 7 dias",
+      "viewport": "1440x900@2x",
+      "bytes": 434452,
+      "sha256_16": "e7c9213fafac3722",
+      "quando": "2026-12-08T23:34:32.282Z"
+    },
+    {
+      "id": "U04-c-historico-correcao",
+      "arquivo": "evidence/erp/U04-c-historico-correcao.png",
+      "modulo": "Histórico",
+      "acao": "Correção de lançamento (modal de edição)",
+      "viewport": "1440x900@2x",
+      "bytes": 609555,
+      "sha256_16": "35932da2a57c908d",
+      "quando": "2026-12-08T23:34:36.570Z"
+    },
+    {
+      "id": "U05-a-gestao",
+      "arquivo": "evidence/erp/U05-a-gestao.png",
+      "modulo": "Gestão",
+      "acao": "Painel de gestão (topo)",
+      "viewport": "1440x900@2x",
+      "bytes": 315676,
+      "sha256_16": "ac7ba21e396547ca",
+      "quando": "2026-12-08T23:34:40.048Z"
+    },
+    {
+      "id": "U05-b-gestao-completo",
+      "arquivo": "evidence/erp/U05-b-gestao-completo.png",
+      "modulo": "Gestão",
+      "acao": "Painel de gestão (página inteira)",
+      "viewport": "1440x900@2x",
+      "bytes": 543941,
+      "sha256_16": "f07a5419df7022f3",
+      "quando": "2026-12-08T23:34:40.276Z"
+    },
+    {
+      "id": "U06-a-equipe",
+      "arquivo": "evidence/erp/U06-a-equipe.png",
+      "modulo": "Equipe",
+      "acao": "Operadores, funções e turnos",
+      "viewport": "1440x900@2x",
+      "bytes": 251177,
+      "sha256_16": "49d13fde781ad760",
+      "quando": "2026-12-08T23:34:41.163Z"
+    },
+    {
+      "id": "U06-b-equipe-completo",
+      "arquivo": "evidence/erp/U06-b-equipe-completo.png",
+      "modulo": "Equipe",
+      "acao": "Equipe (página inteira)",
+      "viewport": "1440x900@2x",
+      "bytes": 251188,
+      "sha256_16": "78b10841d7bd9067",
+      "quando": "2026-12-08T23:34:41.276Z"
+    },
+    {
+      "id": "U07-a-config-catalogo",
+      "arquivo": "evidence/erp/U07-a-config-catalogo.png",
+      "modulo": "Configurações",
+      "acao": "Catálogo: materiais, serviços, acabamentos",
+      "viewport": "1440x900@2x",
+      "bytes": 280666,
+      "sha256_16": "a33eaab33e73da63",
+      "quando": "2026-12-08T23:34:42.137Z"
+    },
+    {
+      "id": "U07-b-config-usuarios",
+      "arquivo": "evidence/erp/U07-b-config-usuarios.png",
+      "modulo": "Configurações",
+      "acao": "Usuários e perfis [acesso: DOM]",
+      "viewport": "1440x900@2x",
+      "bytes": 178955,
+      "sha256_16": "7aa8c699abb00fce",
+      "quando": "2026-12-08T23:34:43.391Z"
+    },
+    {
+      "id": "U07-c-config-auditoria",
+      "arquivo": "evidence/erp/U07-c-config-auditoria.png",
+      "modulo": "Configurações",
+      "acao": "Log de auditoria [acesso: DOM]",
+      "viewport": "1440x900@2x",
+      "bytes": 112741,
+      "sha256_16": "66f9f84cf09a8698",
+      "quando": "2026-12-08T23:34:44.638Z"
+    },
+    {
+      "id": "U07-d-config-backups",
+      "arquivo": "evidence/erp/U07-d-config-backups.png",
+      "modulo": "Configurações",
+      "acao": "Backups, exportação JSON e restauração [acesso: DOM]",
+      "viewport": "1440x900@2x",
+      "bytes": 171311,
+      "sha256_16": "6d1bcc706a316881",
+      "quando": "2026-12-08T23:34:45.901Z"
+    },
+    {
+      "id": "U01-m-atendimento-mobile",
+      "arquivo": "evidence/erp/U01-m-atendimento-mobile.png",
+      "modulo": "atendimento",
+      "acao": "Variante mobile 390×844",
+      "viewport": "390x844@2x",
+      "bytes": 140982,
+      "sha256_16": "3521dde16d39945e",
+      "quando": "2026-12-08T23:34:51.182Z"
+    },
+    {
+      "id": "U02-m-kanban-mobile",
+      "arquivo": "evidence/erp/U02-m-kanban-mobile.png",
+      "modulo": "kanban",
+      "acao": "Variante mobile 390×844",
+      "viewport": "390x844@2x",
+      "bytes": 128915,
+      "sha256_16": "a552bc68fdcb2421",
+      "quando": "2026-12-08T23:34:52.450Z"
+    },
+    {
+      "id": "U03-m-operador-mobile",
+      "arquivo": "evidence/erp/U03-m-operador-mobile.png",
+      "modulo": "operador",
+      "acao": "Variante mobile 390×844",
+      "viewport": "390x844@2x",
+      "bytes": 156085,
+      "sha256_16": "20b233a9435a5217",
+      "quando": "2026-12-08T23:34:53.738Z"
+    },
+    {
+      "id": "U05-m-dashboard-mobile",
+      "arquivo": "evidence/erp/U05-m-dashboard-mobile.png",
+      "modulo": "dashboard",
+      "acao": "Variante mobile 390×844",
+      "viewport": "390x844@2x",
+      "bytes": 125147,
+      "sha256_16": "d1e37a77ca8d06ce",
+      "quando": "2026-12-08T23:34:55.014Z"
+    }
+  ],
+  "verificacoes": {
+    "os_preview": "Gerada automaticamente",
+    "prioridades": [
+      "🟢 Normal",
+      "🟡 Alta",
+      "🔴 Urgente"
+    ],
+    "pedido_criado": {
+      "status": 201,
+      "numero_os": "OS-2026-0006",
+      "arte": "/uploads/1796772840626_arte-demo-folheto-a5.png"
+    },
+    "etapas": [
+      "Aguardando Pré-Impressão",
+      "Em Impressão / Produção",
+      "Acabamento & Corte",
+      "Controle de Qualidade",
+      "Pronto para Retirada"
+    ],
+    "movimentos_kanban": [
+      {
+        "etapa": 2,
+        "http": 200,
+        "toasts": [
+          "✅ ✅ Pedido movido para \"Em Impressão / Produção\" com sucesso!"
+        ]
+      },
+      {
+        "etapa": 3,
+        "http": 200,
+        "toasts": [
+          "✅ ✅ Pedido movido para \"Acabamento & Corte\" com sucesso!"
+        ]
+      },
+      {
+        "etapa": 4,
+        "http": 200,
+        "toasts": [
+          "✅ ✅ Pedido movido para \"Controle de Qualidade\" com sucesso!"
+        ]
+      },
+      {
+        "etapa": 5,
+        "http": 200,
+        "toasts": [
+          "✅ ✅ Pedido movido para \"Pronto para Retirada\" com sucesso!",
+          "ℹ️ 📱 Notificação de prontidão enviada ao cliente!"
+        ]
+      }
+    ],
+    "impressao_os": {
+      "popup": true,
+      "prints": 1
+    },
+    "turno_automatico": {
+      "hora_local": 20,
+      "esperado": "2",
+      "campo": "2",
+      "badge": "⛅ 2º Turno (14h-22h)"
+    },
+    "incrementos": {
+      "botoes": [
+        "10",
+        "50",
+        "100",
+        "500"
+      ],
+      "quantidade_apos_100_50_10": "160"
+    },
+    "enter_registra": {
+      "http": 201,
+      "osciladores_bipe": 1,
+      "toasts": [
+        "✅ ✅ Produção de 160 Milheiros registrada com sucesso!"
+      ]
+    },
+    "export_excel": {
+      "arquivo": "Grafica_EPA_Producao_2026-12-08.xlsx",
+      "bytes": 36272
+    },
+    "historico_imprimir_pdf": {
+      "chamadas_window_print": 1
+    },
+    "config_acesso": {
+      "config-usuarios": "DOM: menu sem comportamento no working tree; subseção exibida via script de captura",
+      "config-auditoria": "DOM: menu sem comportamento no working tree; subseção exibida via script de captura",
+      "config-backups": "DOM: menu sem comportamento no working tree; subseção exibida via script de captura"
+    },
+    "export_json": {
+      "arquivo": "grafica_epa_dados_2026-12-08.json",
+      "bytes": 60547
+    },
+    "backup_restauracao": {
+      "backups_antes": 1,
+      "backup_manual": "backup_grafica_epa_2026-12-08_20-34-55.sqlite",
+      "restauracao_http": 200,
+      "backups_depois": 2,
+      "obs": "A restauração cria um backup PRE_RESTAURACAO antes de sobrescrever (ver server/routes/backup.js)."
+    }
+  },
+  "rede": {
+    "permitidas": {
+      "sandbox:4310": 121,
+      "cdn.tailwindcss.com": 4,
+      "fonts.googleapis.com": 4,
+      "cdn.jsdelivr.net": 8,
+      "fonts.gstatic.com": 4
+    },
+    "bloqueadas": []
+  },
+  "fim": "2026-12-08T23:34:55.088Z"
+}
